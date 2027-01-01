@@ -14,7 +14,12 @@ import {ConfigService} from "@nestjs/config";
       useFactory: async (config: ConfigService) => ({
         // transport: config.get("MAIL_TRANSPORT"),
         // or
-        transport: {
+        // SMTP_HOST sends mail to that server instead of Gmail (used by the test containers)
+        transport: config.get('SMTP_HOST') ? {
+          host: config.get('SMTP_HOST'),
+          port: Number(config.get('SMTP_PORT') || 1025),
+          secure: false,
+        } : {
           service: 'gmail',
           // host: config.get('MAIL_HOST'),
           secure: false,

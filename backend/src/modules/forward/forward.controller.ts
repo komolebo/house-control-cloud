@@ -6,7 +6,7 @@ export class ForwardController {
     constructor(private readonly forwardService: ForwardService) {}
 
     private logger = new Logger(ForwardController.name);
-    private TABLET_BACKEND_ADDR = `http://192.168.50.85:3000`;
+    private TABLET_BACKEND_ADDR = process.env.TABLET_BACKEND_ADDR || `http://192.168.50.85:3000`;
 
     @Get('forward')
     async getPage() {
