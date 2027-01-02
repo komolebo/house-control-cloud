@@ -6,7 +6,6 @@ import {SequelizeModule} from "@nestjs/sequelize";
 import {Users} from "../users/user.entity";
 import {Preference} from "./preference.entity";
 import {Blacklist} from "./blacklist.entity";
-import {CloudinaryModule} from "../cloudinary/cloudinary.module";
 import {UsersModule} from "../users/users.module";
 
 @Module({
@@ -16,8 +15,7 @@ import {UsersModule} from "../users/users.module";
   imports: [
       forwardRef(() => AuthModule),
       forwardRef(() => UsersModule),
-      SequelizeModule.forFeature([Users, Preference, Blacklist]),
-      CloudinaryModule
+      SequelizeModule.forFeature([Users, Preference, Blacklist])
   ]
 })
 export class PreferenceModule {}

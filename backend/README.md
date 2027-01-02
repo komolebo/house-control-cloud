@@ -1,6 +1,9 @@
 # Initial steps
 # copy environment file
-cp .env.debug .env
+cp .env.example .env
+# fill in the empty values in .env, never in .env.example
+# make a login token key (JWTKEY) with
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
 # Installation
 $ npm install
@@ -22,7 +25,7 @@ $ npm run test:e2e
 $ npm run test:cov
 
 # Migration
-1. Go to database folder and setup config/config.json 
+1. Go to the database folder (src/core/database). config/config.js reads the database settings from .env
 2.1. Set migration file name in Database provider
 2.1.1 Put a counter in name to ease a downgrade
 

@@ -52,6 +52,9 @@ const initialStateCropElem: IStateCropElem = {
     preview: null,
 }
 
+// Off until the cloud has its own picture storage (requirement CLOUD-ACC-001)
+const AVATAR_UPLOAD_ENABLED = false;
+
 const DEFAULT_AVATARS_COUNT = 15;
 const avatarIndexes = Array.from(Array(DEFAULT_AVATARS_COUNT).keys())
 const getDefaultAvatarPath = (num: number) => {
@@ -148,7 +151,7 @@ const ChooseDefaultElement: FC<IPropChooseDefElem> = ({
                 </div> : <></>
             }
 
-            <label>
+            {AVATAR_UPLOAD_ENABLED && <label>
                 <input
                     // accept=".png"
                     style={{display: "none"}}
@@ -156,7 +159,7 @@ const ChooseDefaultElement: FC<IPropChooseDefElem> = ({
                     onChange={handleUpload}
                 />
                 <img src={logoAvaAdd} alt={"Add avatar"} style={{margin: 10}}/>
-            </label>
+            </label>}
         </div><br/>
 
         <div className={cntrContent}>

@@ -1,8 +1,7 @@
-import {BadRequestException, HttpException, HttpStatus, Injectable} from '@nestjs/common';
+import {HttpException, HttpStatus, Injectable} from '@nestjs/common';
 import {InjectModel} from "@nestjs/sequelize";
 import {Preference} from "./preference.entity";
 import {Users} from "../users/user.entity";
-import {CloudinaryService} from "../cloudinary/cloudinary.service";
 import {PreferenceDto} from "./dto/preference.dto";
 import {Blacklist} from "./blacklist.entity";
 
@@ -14,8 +13,7 @@ export enum TPreferenceAction {
 @Injectable()
 export class PreferenceService {
     constructor(@InjectModel (Preference) private readonly prefRepository: typeof Preference,
-                @InjectModel (Users) private readonly userRepository: typeof Users,
-                private cloudinary: CloudinaryService) {}
+                @InjectModel (Users) private readonly userRepository: typeof Users) {}
 
     async createDefault(user: Users) {
         const newPref = await this.prefRepository.create()
@@ -181,30 +179,6 @@ export class PreferenceService {
         return preference
     }
 
-    async uploadAvatar(userId: number, file: Express.Multer.File) {
-        const curUser = await this.userRepository.findOne({
-            where: {id: userId}, include: [Preference]
-        })
-
-        if (!curUser) return;
-        if (!curUser.preference) {  // create default
-            await this.createDefault(curUser)
-        }
-
-        const photo_profile_id = curUser.preference.profile_photo_id;
-
-        console.log("Uploading ", file)
-        const result = await this.uploadImageToCloudinary(file, "avatars", photo_profile_id)
-
-        // verify response
-        if (result.public_id && result.url) {
-            await this.updateUserPref(userId, {
-                profile_photo_id: result.public_id, profile_photo: result.url
-            })
-        }
-        return result
-    }
-
     async removeAvatarByUserId(userId: number) {
         const curUser = await this.userRepository.findOne({
             where: {id: userId}, include: [Preference]
@@ -215,25 +189,9 @@ export class PreferenceService {
             await this.createDefault(curUser);
         }
 
-        const photo_profile_id = curUser.preference.profile_photo_id;
-
-
-        const result = await this.removeImageFromCloudinary(photo_profile_id);
-        if (result) {
-            await this.updateUserPref(userId, {
-                profile_photo_id: null, profile_photo: null
-            })
-        }
-        return result;
-    }
-
-    private async uploadImageToCloudinary(file: Express.Multer.File, folder: string, profile_id: string | null) {
-        return await this.cloudinary.uploadImage(file, folder, profile_id).catch(() => {
-            throw new BadRequestException('Invalid file type.');
-        });
-    }
-    async removeImageFromCloudinary(profile_id: string | null) {
-        const noUploadedAvatar = profile_id === null;
-        return noUploadedAvatar || await this.cloudinary.removeImage (profile_id);
+        await this.updateUserPref(userId, {
+            profile_photo_id: null, profile_photo: null
+        })
+        return true;
     }
 }

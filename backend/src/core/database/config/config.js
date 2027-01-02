@@ -1,4 +1,7 @@
-{
+// Settings for sequelize-cli. The values come from backend/.env, never write them here.
+require('dotenv').config({ path: require('path').resolve(__dirname, '../../../../.env') });
+
+module.exports = {
   "development": {
     "username": process.env.DB_USER,
     "password": process.env.DB_PASS,
@@ -20,4 +23,4 @@
     "host": process.env.DB_HOST,
     "dialect":process.env.DB_DIALECT
   }
-}
+};
