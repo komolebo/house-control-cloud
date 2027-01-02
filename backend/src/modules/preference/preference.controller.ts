@@ -5,13 +5,10 @@ import {
     Get,
     Param,
     Patch,
-    Post,
     Put,
-    UploadedFile, UseGuards,
-    UseInterceptors
+    UseGuards
 } from '@nestjs/common';
 import {PreferenceDto} from "./dto/preference.dto";
-import {FileInterceptor} from "@nestjs/platform-express";
 import {PreferenceService, TPreferenceAction} from "./preference.service";
 import {ENDPOINT_PARAM_USER_ID, UserIsUserGuard} from "../../core/guards/UserIsUser.guard";
 
@@ -52,13 +49,6 @@ export class PreferenceController {
     async removeFromBlackList(@Param(ENDPOINT_PARAM_USER_ID) userId: number,
                               @Param('block_id') unblockId: number) {
         return this.prefService.modifyBlockList(Number(userId), Number(unblockId), TPreferenceAction.delete)
-    }
-
-    @Post(`avatar/:${ENDPOINT_PARAM_USER_ID}`)
-    @UseInterceptors(FileInterceptor('file'))
-    async uploadUserAvatar(@Param(ENDPOINT_PARAM_USER_ID) userId: number,
-                           @UploadedFile() file: Express.Multer.File) {
-        return this.prefService.uploadAvatar(userId, file)
     }
 
     @Delete(`avatar/:${ENDPOINT_PARAM_USER_ID}`)

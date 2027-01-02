@@ -1,6 +1,6 @@
 # Initial steps:
 # activate emv file
-cp .env.debug .env
+cp .env.example .env
 
 # css loader
 npm install --save-dev typings-for-css-modules-loader

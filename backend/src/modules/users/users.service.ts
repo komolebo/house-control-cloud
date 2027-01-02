@@ -66,14 +66,6 @@ export class UsersService {
         })
         if (!curUser) return
 
-        // remove avatar
-        if (curUser.preference) {
-            const profileId = curUser.preference.profile_photo_id;
-            if (profileId) {
-                await this.prefService.removeImageFromCloudinary(profileId);
-            }
-        }
-
         // check if there are devices which have this user as the only owner
         for (const dev of curUser.devices) {
             const isOwner = this.devService._isUserAnOwner(curUser.id, dev);
